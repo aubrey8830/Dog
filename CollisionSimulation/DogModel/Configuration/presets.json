@@ -1,0 +1,64 @@
+{
+  "note": "Software configuration size categories for parametric scaling, not breed standards.",
+  "limits": {
+    "weight_kg": { "min": 3.0, "max": 65.0 },
+    "body_length_m": { "min": 0.30, "max": 1.30 },
+    "shoulder_height_m": { "min": 0.18, "max": 0.92 },
+    "chest_circumference_m": { "min": 0.28, "max": 1.15 },
+    "neck_circumference_m": { "min": 0.16, "max": 0.72 }
+  },
+  "presets": [
+    {
+      "id": "small",
+      "name": "Small (11–33 lbs)",
+      "description": "Compact canine category (baseline 22 lbs / 10 kg). Useful for evaluating smaller seat clearance and harness strap geometry.",
+      "weight_kg": 10.0,
+      "body_length_m": 0.48,
+      "shoulder_height_m": 0.36,
+      "chest_circumference_m": 0.48,
+      "neck_circumference_m": 0.28,
+      "body_proportion": "balanced",
+      "posture": "sitting",
+      "vehicle_position": "rear_center"
+    },
+    {
+      "id": "medium",
+      "name": "Medium (33–66 lbs)",
+      "description": "Reference beta category closest to the unscaled MusculoskeletalDog anatomical geometry (baseline 44 lbs / 20 kg).",
+      "weight_kg": 20.0,
+      "body_length_m": 0.68,
+      "shoulder_height_m": 0.54,
+      "chest_circumference_m": 0.65,
+      "neck_circumference_m": 0.38,
+      "body_proportion": "balanced",
+      "posture": "standing",
+      "vehicle_position": "rear_center"
+    },
+    {
+      "id": "large",
+      "name": "Large (66–110 lbs)",
+      "description": "Higher-mass canine category (baseline 84 lbs / 38 kg) generating substantially higher inertial restraint loading during deceleration.",
+      "weight_kg": 38.0,
+      "body_length_m": 0.86,
+      "shoulder_height_m": 0.68,
+      "chest_circumference_m": 0.84,
+      "neck_circumference_m": 0.49,
+      "body_proportion": "athletic",
+      "posture": "standing",
+      "vehicle_position": "rear_center"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Configuration",
+      "description": "User-defined weight, anatomical dimensions, and proportions within validated model scaling limits.",
+      "weight_kg": 24.0,
+      "body_length_m": 0.72,
+      "shoulder_height_m": 0.56,
+      "chest_circumference_m": 0.70,
+      "neck_circumference_m": 0.40,
+      "body_proportion": "balanced",
+      "posture": "standing",
+      "vehicle_position": "rear_center"
+    }
+  ]
+}

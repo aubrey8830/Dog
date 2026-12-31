@@ -1,0 +1,66 @@
+{
+  "source_repository": "https://github.com/vittorione94/MusculoskeletalDog",
+  "local_read_only_path": "../../../musculoskeletal_dog",
+  "citation": "V. La Barbera, S. Bohez, L. Hasenclever, Y. Tassa, and J. R. Hutchinson, 'Motion Tracking with Muscles: Predictive Control of a Parametric Musculoskeletal Canine Model,' arXiv:2506.23768, 2025.",
+  "license": "MIT",
+  "integrity_policy": "Original repository files under musculoskeletal_dog/ are strictly read-only and never overwritten by the application.",
+  "baseline_model_for_beta": "dog.xml",
+  "muscle_geometry_reference": "dog_muscles_Sigmoid.xml",
+  "models": [
+    {
+      "id": "dog.xml",
+      "relative_path": "models/dog.xml",
+      "actuation_type": "torque_actuated",
+      "bodies": 61,
+      "joints": 147,
+      "actuators": 38,
+      "tendons": 8,
+      "meshes": 163,
+      "skins": 263,
+      "default_timestep_s": 0.005,
+      "beta_recommended": true,
+      "suitability_notes": "Recommended beta baseline. Provides full 61-body canine skeleton, anatomical joint range limits, passive joint stiffness/damping, and 123 collision primitives with stable implicitfast integration and manageable actuator dimensionality (38 torque actuators)."
+    },
+    {
+      "id": "dog_muscles_Sigmoid.xml",
+      "relative_path": "models/dog_muscles_Sigmoid.xml",
+      "actuation_type": "muscle_sigmoid",
+      "bodies": 61,
+      "joints": 104,
+      "actuators": 127,
+      "tendons": 127,
+      "meshes": 163,
+      "skins": 263,
+      "default_timestep_s": 0.005,
+      "beta_recommended": false,
+      "suitability_notes": "Provides 127 anatomical spatial muscle tendons across 647 insertion/via sites with smooth sigmoid activation dynamics. Used by the beta to extract anatomical muscle paths and muscle-length excursions; full 127-muscle crash control requires smaller timesteps (<=0.002s) and MuJoCo runtime."
+    },
+    {
+      "id": "dog_muscles_Millard.xml",
+      "relative_path": "models/dog_muscles_Millard.xml",
+      "actuation_type": "muscle_millard",
+      "bodies": 61,
+      "joints": 104,
+      "actuators": 127,
+      "tendons": 127,
+      "meshes": 163,
+      "skins": 263,
+      "default_timestep_s": 0.005,
+      "beta_recommended": false,
+      "suitability_notes": "Uses Millard force-length-velocity muscle dynamics. Higher computational cost and stiffness sensitivity under high-g impulsive impact loading; reserved for specialized MuJoCo engineering studies."
+    }
+  ],
+  "baseline_dimensions_m": {
+    "body_length_m": 0.68,
+    "shoulder_height_m": 0.54,
+    "chest_circumference_m": 0.63,
+    "neck_circumference_m": 0.36,
+    "reference_weight_kg": 18.0
+  },
+  "biomechanical_limitations": [
+    "Originally developed for canine locomotion control, not validated as an automotive crash biofidelity dummy.",
+    "Rigid skeletal segments do not model ribcage compliance, visceral organ displacement, soft-tissue compression, ligament yield, or bone fracture.",
+    "Only torso, skull, and jaw specify explicit <inertial> elements in the source XML; remaining bodies rely on geom densities and soft-tissue mass scaling in the application configuration layer.",
+    "Muscle passive curves and reflexive neuromuscular latencies under 15-40g crash pulses are unvalidated."
+  ]
+}

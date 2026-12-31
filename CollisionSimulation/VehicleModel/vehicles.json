@@ -1,0 +1,153 @@
+{
+  "coordinate_convention": {
+    "x": "Forward vehicle longitudinal axis (+X toward front windshield/dashboard)",
+    "y": "Lateral left axis (+Y toward driver/left door)",
+    "z": "Vertical upward axis (+Z upward against gravity)"
+  },
+  "vehicles": [
+    {
+      "id": "sedan_rear_seat",
+      "name": "Sedan Rear Bench Seat",
+      "description": "Idealized passenger sedan rear bench with cushioned seat pan, angled seatback, front-row seatback barrier, floorwell, and side door panels.",
+      "cabin_bounds_m": {
+        "x_min": -0.78,
+        "x_max": 0.78,
+        "y_min": -0.72,
+        "y_max": 0.72,
+        "z_floor": 0.0,
+        "z_seat": 0.36,
+        "z_roof": 1.32
+      },
+      "seat_surface_x": [-0.70, 0.16],
+      "front_barrier_x": 0.72,
+      "seatback_x": -0.70,
+      "default_anchors": {
+        "seatbelt_buckle": [-0.52, -0.18, 0.42],
+        "seatbelt_shoulder": [-0.66, 0.24, 0.98],
+        "isofix_left": [-0.62, 0.18, 0.40],
+        "isofix_right": [-0.62, -0.18, 0.40],
+        "top_tether": [-0.68, 0.0, 0.96]
+      },
+      "seat_stiffness_n_m": 22000.0,
+      "seat_damping_n_s_m": 650.0,
+      "barrier_stiffness_n_m": 65000.0,
+      "barrier_damping_n_s_m": 1200.0,
+      "seat_friction": 0.55
+    },
+    {
+      "id": "suv_cargo",
+      "name": "SUV Cargo Compartment",
+      "description": "Flat rear cargo floor behind second-row seatback with D-ring floor tie-down anchors and tailgate rear boundary.",
+      "cabin_bounds_m": {
+        "x_min": -0.75,
+        "x_max": 0.68,
+        "y_min": -0.64,
+        "y_max": 0.64,
+        "z_floor": 0.0,
+        "z_seat": 0.02,
+        "z_roof": 1.05
+      },
+      "seat_surface_x": [-0.72, 0.62],
+      "front_barrier_x": 0.62,
+      "seatback_x": -0.72,
+      "default_anchors": {
+        "seatbelt_buckle": [-0.45, -0.35, 0.06],
+        "seatbelt_shoulder": [0.55, 0.0, 0.78],
+        "isofix_left": [-0.45, 0.38, 0.06],
+        "isofix_right": [-0.45, -0.38, 0.06],
+        "top_tether": [-0.65, 0.0, 0.35]
+      },
+      "seat_stiffness_n_m": 45000.0,
+      "seat_damping_n_s_m": 900.0,
+      "barrier_stiffness_n_m": 75000.0,
+      "barrier_damping_n_s_m": 1400.0,
+      "seat_friction": 0.45
+    },
+    {
+      "id": "front_passenger",
+      "name": "Front Passenger Seat",
+      "description": "Bucket passenger seat with close dashboard/glovebox barrier ahead. Demonstrates reduced forward excursion margin.",
+      "cabin_bounds_m": {
+        "x_min": -0.46,
+        "x_max": 0.56,
+        "y_min": -0.36,
+        "y_max": 0.36,
+        "z_floor": 0.0,
+        "z_seat": 0.34,
+        "z_roof": 1.24
+      },
+      "seat_surface_x": [-0.42, 0.06],
+      "front_barrier_x": 0.48,
+      "seatback_x": -0.40,
+      "default_anchors": {
+        "seatbelt_buckle": [-0.30, 0.20, 0.40],
+        "seatbelt_shoulder": [-0.38, -0.22, 0.94],
+        "isofix_left": [-0.38, 0.14, 0.36],
+        "isofix_right": [-0.38, -0.14, 0.36],
+        "top_tether": [-0.40, 0.0, 0.88]
+      },
+      "seat_stiffness_n_m": 24000.0,
+      "seat_damping_n_s_m": 700.0,
+      "barrier_stiffness_n_m": 85000.0,
+      "barrier_damping_n_s_m": 1600.0,
+      "seat_friction": 0.55
+    }
+  ],
+  "collision_scenarios": [
+    {
+      "id": "frontal_urban_48",
+      "name": "Frontal Impact — 30 mph Prescribed Pulse",
+      "description": "Prescribed idealized half-sine frontal crash pulse inspired by FMVSS/CPS 30 mph sled speeds. Not a vehicle structural crash reconstruction.",
+      "collision_type": "frontal",
+      "initial_speed_kmh": 48.2803,
+      "peak_deceleration_g": 22.0,
+      "pulse_duration_s": 0.11,
+      "simulation_duration_s": 0.45,
+      "pulse_shape": "half_sine"
+    },
+    {
+      "id": "frontal_low_30",
+      "name": "Frontal Low-Speed — 20 mph Prescribed Pulse",
+      "description": "Prescribed lower-severity frontal impact for early restraint geometry and excursion studies.",
+      "collision_type": "frontal",
+      "initial_speed_kmh": 32.1869,
+      "peak_deceleration_g": 12.0,
+      "pulse_duration_s": 0.12,
+      "simulation_duration_s": 0.45,
+      "pulse_shape": "half_sine"
+    },
+    {
+      "id": "emergency_braking",
+      "name": "Hard Emergency Braking — 35 mph (0.95g)",
+      "description": "Sustained trapezoidal deceleration without crash impact; useful for checking postural stability and tether slack.",
+      "collision_type": "frontal",
+      "initial_speed_kmh": 56.3270,
+      "peak_deceleration_g": 0.95,
+      "pulse_duration_s": 0.55,
+      "simulation_duration_s": 0.65,
+      "pulse_shape": "trapezoidal"
+    },
+    {
+      "id": "rear_impact_35",
+      "name": "Rear-End Collision — 22 mph Prescribed Pulse",
+      "description": "Prescribed forward vehicle acceleration pulse pushing occupant into the seatback.",
+      "collision_type": "rear",
+      "initial_speed_kmh": 35.4056,
+      "peak_deceleration_g": 14.0,
+      "pulse_duration_s": 0.12,
+      "simulation_duration_s": 0.45,
+      "pulse_shape": "half_sine"
+    },
+    {
+      "id": "side_impact_40",
+      "name": "Side-Impact Collision — 25 mph Prescribed Pulse",
+      "description": "Prescribed lateral deceleration pulse driving occupant laterally toward the interior door panel.",
+      "collision_type": "side",
+      "initial_speed_kmh": 40.2336,
+      "peak_deceleration_g": 16.0,
+      "pulse_duration_s": 0.10,
+      "simulation_duration_s": 0.45,
+      "pulse_shape": "half_sine"
+    }
+  ]
+}

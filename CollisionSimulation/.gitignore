@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+simulation_data/*.db
+simulation_data/*.db-wal
+simulation_data/*.db-shm
+node_modules/

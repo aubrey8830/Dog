@@ -1,0 +1,166 @@
+{
+  "disclaimer": "All beta harness models use simplified unilateral tension-only spring-damper webbing elements and idealized anchor points. They are engineering research approximations, NOT physically validated or certified automotive safety harnesses.",
+  "presets": [
+    {
+      "id": "no_harness",
+      "name": "No Harness (Unrestrained Baseline)",
+      "description": "Baseline unrestrained condition with no tethers or harness plates. Dog motion is governed solely by gravity, inertia, seat friction, and vehicle interior contact.",
+      "enabled": false,
+      "model_fidelity": "baseline_unrestrained",
+      "components": {
+        "chest_plate": false,
+        "belly_plate": false,
+        "back_plate": false,
+        "shoulder_support": false
+      },
+      "strap_stiffness_n_m": 0.0,
+      "strap_damping_n_s_m": 0.0,
+      "strap_slack_m": 0.0,
+      "attachments": []
+    },
+    {
+      "id": "basic_chest_harness",
+      "name": "Basic Single-Tether Chest Harness",
+      "description": "Simplified chest strap harness connected via a single dorsal D-ring tether to the rear seatbelt buckle. Demonstrates rotational pitching and tether slack effects.",
+      "enabled": true,
+      "model_fidelity": "simplified_spring_webbing",
+      "components": {
+        "chest_plate": true,
+        "belly_plate": false,
+        "back_plate": false,
+        "shoulder_support": false
+      },
+      "strap_stiffness_n_m": 28000.0,
+      "strap_damping_n_s_m": 450.0,
+      "strap_slack_m": 0.12,
+      "attachments": [
+        {
+          "id": "dorsal_tether",
+          "label": "Dorsal Ring -> Seatbelt Buckle",
+          "dog_body": "torso",
+          "dog_local_offset_m": [-0.02, 0.0, 0.11],
+          "vehicle_anchor": "seatbelt_buckle",
+          "stiffness_scale": 1.0,
+          "slack_m": 0.12
+        }
+      ]
+    },
+    {
+      "id": "dual_point_tether",
+      "name": "Dual-Point ISOFIX Harness (Alternative A)",
+      "description": "Symmetric left/right shoulder-and-chest harness anchored directly to left and right ISOFIX/LATCH anchors with minimal slack to reduce lateral yaw and forward excursion.",
+      "enabled": true,
+      "model_fidelity": "simplified_spring_webbing",
+      "components": {
+        "chest_plate": true,
+        "belly_plate": false,
+        "back_plate": true,
+        "shoulder_support": true
+      },
+      "strap_stiffness_n_m": 42000.0,
+      "strap_damping_n_s_m": 720.0,
+      "strap_slack_m": 0.04,
+      "attachments": [
+        {
+          "id": "left_latch_strap",
+          "label": "Left Chest/Back -> Left ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.04, 0.08, 0.04],
+          "vehicle_anchor": "isofix_left",
+          "stiffness_scale": 1.0,
+          "slack_m": 0.04
+        },
+        {
+          "id": "right_latch_strap",
+          "label": "Right Chest/Back -> Right ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.04, -0.08, 0.04],
+          "vehicle_anchor": "isofix_right",
+          "stiffness_scale": 1.0,
+          "slack_m": 0.04
+        }
+      ]
+    },
+    {
+      "id": "crash_vest_plate",
+      "name": "3-Point Load-Distributing Vest Harness (Alternative B)",
+      "description": "Multi-point vest prototype with chest, belly, and dorsal plate geometry anchored to both ISOFIX points plus an upper dorsal anti-pitch tether.",
+      "enabled": true,
+      "model_fidelity": "simplified_spring_webbing",
+      "components": {
+        "chest_plate": true,
+        "belly_plate": true,
+        "back_plate": true,
+        "shoulder_support": true
+      },
+      "strap_stiffness_n_m": 52000.0,
+      "strap_damping_n_s_m": 950.0,
+      "strap_slack_m": 0.025,
+      "attachments": [
+        {
+          "id": "sternum_left",
+          "label": "Chest/Belly Plate L -> Left ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.07, 0.07, -0.05],
+          "vehicle_anchor": "isofix_left",
+          "stiffness_scale": 0.9,
+          "slack_m": 0.025
+        },
+        {
+          "id": "sternum_right",
+          "label": "Chest/Belly Plate R -> Right ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.07, -0.07, -0.05],
+          "vehicle_anchor": "isofix_right",
+          "stiffness_scale": 0.9,
+          "slack_m": 0.025
+        },
+        {
+          "id": "dorsal_top_tether",
+          "label": "Back Plate -> Top Tether Anchor",
+          "dog_body": "torso",
+          "dog_local_offset_m": [-0.04, 0.0, 0.11],
+          "vehicle_anchor": "top_tether",
+          "stiffness_scale": 0.85,
+          "slack_m": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Custom Harness Configuration",
+      "description": "User-configurable attachment geometry, strap stiffness, damping, slack, and structural plate toggles.",
+      "enabled": true,
+      "model_fidelity": "simplified_spring_webbing",
+      "components": {
+        "chest_plate": true,
+        "belly_plate": true,
+        "back_plate": true,
+        "shoulder_support": false
+      },
+      "strap_stiffness_n_m": 38000.0,
+      "strap_damping_n_s_m": 650.0,
+      "strap_slack_m": 0.05,
+      "attachments": [
+        {
+          "id": "custom_left",
+          "label": "Custom Strap L -> Left ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.05, 0.08, 0.02],
+          "vehicle_anchor": "isofix_left",
+          "stiffness_scale": 1.0,
+          "slack_m": 0.05
+        },
+        {
+          "id": "custom_right",
+          "label": "Custom Strap R -> Right ISOFIX",
+          "dog_body": "torso",
+          "dog_local_offset_m": [0.05, -0.08, 0.02],
+          "vehicle_anchor": "isofix_right",
+          "stiffness_scale": 1.0,
+          "slack_m": 0.05
+        }
+      ]
+    }
+  ]
+}

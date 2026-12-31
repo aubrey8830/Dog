@@ -1,0 +1,14 @@
+{
+  "name": "canine-collision-simulation-frontend",
+  "version": "0.9.0-beta",
+  "private": true,
+  "type": "module",
+  "description": "Web-based 3D engineering frontend for Canine Automotive Collision Simulation",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
